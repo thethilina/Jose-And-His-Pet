@@ -14,6 +14,10 @@ func _physics_process(delta: float):
 		direction.y -= 1
 	if Input.is_action_pressed("godown"):
 		direction.y += 1
+	if Input.is_action_just_pressed("click"):
+		direction = ( get_global_mouse_position() - global_position  ).normalized()	
+	
+	
 
 	if direction != Vector2.ZERO:
 		direction = direction.normalized()

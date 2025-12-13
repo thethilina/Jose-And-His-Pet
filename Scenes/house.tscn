@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgsn7attjbp7a"]
+
+[ext_resource type="Texture2D" uid="uid://bqiwtw2p3smxs" path="res://Sprites/house.png" id="1_okrnj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_okrnj"]
+size = Vector2(21, 37)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+position = Vector2(-3, -6)
+scale = Vector2(0.285156, 0.285156)
+texture = ExtResource("1_okrnj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_okrnj")
