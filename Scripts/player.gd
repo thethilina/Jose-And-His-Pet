@@ -1,7 +1,11 @@
 extends CharacterBody2D
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
-const SPEED = 120.0
+const SPEED = 200.0
+const BEGCRUMB = preload("res://Scenes/begcrumb.tscn")
+var trail_timer := 0.0
+var trail_interval := 0.00001   
+
 
 func _physics_process(delta: float):
 	var direction = Vector2.ZERO
@@ -14,8 +18,11 @@ func _physics_process(delta: float):
 		direction.y -= 1
 	if Input.is_action_pressed("godown"):
 		direction.y += 1
-	if Input.is_action_just_pressed("click"):
-		direction = ( get_global_mouse_position() - global_position  ).normalized()	
+	trail_timer += delta
+
+	if direction != Vector2.ZERO and trail_timer >= trail_interval:
+		trail_timer = 0.0
+		drop_trail()
 	
 	
 
@@ -41,3 +48,8 @@ func _physics_process(delta: float):
 		animated_sprite.play("Idle")
 
 	move_and_slide()
+
+func drop_trail():
+	var t = BEGCRUMB.instantiate()
+	get_tree().current_scene.add_child(t) # avoids offset parent
+	t.global_position = global_position

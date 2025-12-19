@@ -1,11 +1,11 @@
 extends BTNode
-class_name Selector
+class_name Sequence
 
-var children: Array[BTNode] = []
+var children: Array = []
 
 func tick(ai: Node, delta: float) -> int:
 	for c in children:
 		var result = c.tick(ai, delta)
-		if result == SUCCESS:
-			return SUCCESS
-	return FAILURE
+		if result != SUCCESS:
+			return result
+	return SUCCESS

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dc36tc4il6jfu"]
+
+[ext_resource type="Script" uid="uid://dhsd5xq3gs4f3" path="res://begcrumb.gd" id="1_kaaao"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oyw3k"]
+radius = 1.0
+
+[node name="begcrumb" type="Node2D"]
+script = ExtResource("1_kaaao")
+
+[node name="Area2D" type="Area2D" parent="." groups=["breadcrumb"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_oyw3k")

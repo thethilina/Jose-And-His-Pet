@@ -22,6 +22,8 @@ project/assembly_name="Jose and his pet"
 [global_group]
 
 player=""
+obstacles=""
+breadcrumb=""
 
 [input]
 

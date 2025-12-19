@@ -85,8 +85,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lslt6"]
-size = Vector2(18, 79)
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ixxa"]
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_5ixxa")
@@ -97,5 +96,5 @@ animation = &"walkside"
 autoplay = "Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(2, -0.5)
-shape = SubResource("RectangleShape2D_lslt6")
+position = Vector2(2, 0.5)
+shape = SubResource("CircleShape2D_5ixxa")
